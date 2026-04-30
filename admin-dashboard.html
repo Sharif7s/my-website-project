@@ -1,0 +1,18 @@
+<h2>Dashboard</h2>
+<div id="data"></div>
+
+<script>
+async function load(){
+ const token = localStorage.getItem("adminToken");
+ const res = await fetch("http://localhost:5000/admin-data", {
+  headers:{Authorization:token}
+ });
+ if(res.status!=200){
+  location.href="admin-login.html";
+  return;
+ }
+ const d = await res.json();
+ data.innerHTML = `Users: ${d.users}<br>Revenue: ${d.revenue}`;
+}
+load();
+</script>
